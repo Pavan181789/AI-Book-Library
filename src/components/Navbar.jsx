@@ -5,6 +5,7 @@ import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 
 import appIcon from "../appIcon.png";
 import { useAuth } from "../context/AuthContext";
+import StreakBadge from "./StreakBadge";
 
 export const Navbar = () => {
   //all about mobil
@@ -27,32 +28,35 @@ export const Navbar = () => {
   };
   // console.log("check!!!", user?.email);
   return (
-    <div className="rounded-div flex items-center justify-between h-20 font-bold">
+    <div className="rounded-div flex items-center justify-between h-20 font-bold sticky top-0 z-20 backdrop-blur supports-[backdrop-filter]:bg-primary/80 animated-gradient-bg">
       <div className="items-center justify-between">
         <Link to="/" className="flex items-center justify-between p-2">
-          <img className="w-16 rounded-full shadow-xl" src={appIcon} alt="/" />
-          <h1 className="text-2xl p-2 filter drop-shadow-lg">Bookworm</h1>
+          <img className="w-16 rounded-full shadow-xl vfx-glow" src={appIcon} alt="/" />
+          <h1 className="text-2xl p-2 filter drop-shadow-lg gradient-text animate-in">Bookworm</h1>
         </Link>
       </div>
-      <div className="hidden md:block">
+      <div className="hidden md:flex items-center">
+        <Link to="/collections" className="p-2 vfx-underline">Collections</Link>
+        <Link to="/shelf" className="p-2 vfx-underline">Shelf</Link>
         <ThemeToggle />
       </div>
 
       {user?.email ? (
-        <div>
-          <Link to="/account" className="p-4">
+        <div className="flex items-center">
+          <Link to="/account" className="p-4 vfx-underline">
             Account
           </Link>
-          <button onClick={handleSignOut}>Sign out</button>
+          <StreakBadge />
+          <button onClick={handleSignOut} className="btn-outline hover-float vfx-glow">Sign out</button>
         </div>
       ) : (
         <div className="hidden md:block">
-          <Link to="/signin" className="p-4 hover:text-accent">
+          <Link to="/signin" className="p-4 hover:text-accent vfx-underline">
             Sign In
           </Link>
           <Link
             to="/signup"
-            className="bg-button text-btnText px-5 py-2 ml-2 rounded-2xl shadow-lg hover:shadow-2xl"
+            className="btn-primary ml-2 hover-float vfx-glow"
           >
             Sign Up
           </Link>
@@ -68,22 +72,22 @@ export const Navbar = () => {
       <div
         className={
           nav
-            ? "md:hidden fixed left-0 top-20 flex flex-col items-center justify-between w-full h-[90%] bg-primary ease-in duration-300 z-10"
+            ? "md:hidden fixed left-0 top-20 flex flex-col items-center justify-between w-full h-[90%] bg-primary/95 backdrop-blur-sm ease-in duration-300 z-10"
             : "fixed left-[-100%] top-20 h[90%] flex flex-col items-center justify-between ease-in duration-300"
         }
       >
         <ul className="w-full p-4">
           <li onClick={handleNav} className="border-b py-6">
-            <Link to="/">Home</Link>
+            <Link className="vfx-underline" to="/">Home</Link>
           </li>
 
           {user?.email ? (
             <li onClick={handleNav} className="border-b py-6">
-              <Link to="/account">Account</Link>
+              <Link className="vfx-underline" to="/account">Account</Link>
             </li>
           ) : (
             <li onClick={handleNav} className="border-b py-6">
-              <Link to="/signin">Sign In</Link>
+              <Link className="vfx-underline" to="/signin">Sign In</Link>
             </li>
           )}
 
@@ -97,14 +101,14 @@ export const Navbar = () => {
             <Link to="/">
               <button
                 onClick={handleSignOut}
-                className="w-full my-2 p-3 bg-primary text-primary border border-secondary rounded-2xl shadow-xl"
+                className="w-full my-2 p-3 bg-primary text-primary border border-secondary rounded-2xl shadow-xl hover:shadow-2xl vfx-glow"
               >
                 Sign Out
               </button>
             </Link>
           ) : (
             <Link onClick={handleNav} to="/signup">
-              <button className="w-full my-2 p-3 bg-button text-btnText rounded-2xl shadow-xl">
+              <button className="w-full my-2 p-3 btn-primary vfx-glow">
                 Sign Up
               </button>
             </Link>
@@ -114,3 +118,4 @@ export const Navbar = () => {
     </div>
   );
 };
+

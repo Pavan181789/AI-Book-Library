@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { auth, db } from "../firebase";
 import {
   GoogleAuthProvider,
-  signInWithRedirect,
+  signInWithPopup,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
@@ -14,14 +14,14 @@ import { doc, setDoc } from "firebase/firestore";
 const UserContext = createContext();
 
 const AuthContextProvider = ({ children }) => {
-  const [user, setUser] = useState({});
+  const [user, setUser] = useState(null);
 
   const googleSignIn = async (email) => {
     const provider = new GoogleAuthProvider();
     // setDoc(doc(db, "users", email), {
     //   readList: [],
     // });
-    await signInWithRedirect(auth, provider);
+    await signInWithPopup(auth, provider);
   };
 
   const signUp = (email, password) => {
@@ -46,11 +46,11 @@ const AuthContextProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    const unsubsrcibe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       console.log(currentUser);
     });
-    return unsubsrcibe();
+    return () => unsubscribe();
   }, []);
 
   return (
